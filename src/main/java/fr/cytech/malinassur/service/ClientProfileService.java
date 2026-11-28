@@ -30,7 +30,7 @@ public class ClientProfileService {
                 .orElseThrow(() ->
                         new BusinessException("Utilisateur introuvable."));
 
-        if (user.getRole() != UserRole.CLIENT || !user.isActive()) {
+        if (!user.isActive() || (user.getRole() != UserRole.CLIENT && user.getRole() != UserRole.AGENT)) {
             throw new BusinessException("Accès non autorisé.");
         }
 
