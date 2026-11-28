@@ -15,6 +15,12 @@
             <p>Consultez l'ensemble des déclarations et suivez leur état de traitement.</p>
         </div>
 
+        <c:if test="${not empty error}">
+            <div class="alert alert-error">
+                <c:out value="${error}"/>
+            </div>
+        </c:if>
+
         <div class="filter-bar">
 
             <a href="${pageContext.request.contextPath}/admin/claims"

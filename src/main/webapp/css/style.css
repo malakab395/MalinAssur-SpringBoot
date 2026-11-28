@@ -2010,3 +2010,148 @@ body:has(.home-hero) {
     margin: 0;
     padding: 0;
 }
+
+/* Formulaires de gestion */
+
+.app-main .form-panel {
+    max-width: 580px;
+    padding: 32px;
+}
+
+.app-main .form-panel .field select {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--text);
+    background: white;
+    border: 1px solid var(--sage-light);
+    border-radius: 10px;
+    outline: none;
+}
+
+.app-main .form-panel .field select:focus {
+    border-color: var(--bordeaux);
+}
+
+/* =========================================
+   HARMONISATION DES ESPACES DE GESTION
+   ========================================= */
+
+/* Titres des pages */
+.app-main .ct-page-head,
+.app-main .contracts-header {
+    margin-bottom: 30px;
+}
+
+.app-main .ct-page-head h1,
+.app-main .contracts-header h1 {
+    font-size: 2rem;
+    color: var(--bordeaux);
+    margin-bottom: 8px;
+}
+
+.app-main .ct-subtitle,
+.app-main .contracts-header p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Tableaux */
+.app-main .ct-table,
+.app-main .admin-table,
+.app-main .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.app-main .ct-table th,
+.app-main .admin-table th,
+.app-main .data-table th {
+    background: #e8ede4;
+    color: var(--sage-dark);
+    padding: 14px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #ddd;
+}
+
+.app-main .ct-table td,
+.app-main .admin-table td,
+.app-main .data-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eeeae3;
+    vertical-align: middle;
+}
+
+.app-main .ct-table tbody tr:hover td,
+.app-main .admin-table tbody tr:hover td,
+.app-main .data-table tbody tr:hover td {
+    background: #faf8f4;
+}
+
+/* Panneaux */
+.app-main .ct-panel,
+.app-main .form-panel,
+.app-main .admin-table-wrap {
+    background: white;
+    border: 1px solid #e9e5dc;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+/* Boutons */
+.app-main .ct-btn,
+.app-main .admin-btn {
+    display: inline-block;
+    width: auto;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.app-main .ct-btn-sm {
+    padding: 6px 11px;
+    font-size: 12px;
+}
+
+.app-main .ct-btn-light,
+.app-main .admin-btn-secondary {
+    background: white;
+    color: var(--bordeaux);
+    border: 1px solid rgba(107, 30, 46, 0.35);
+}
+
+.app-main .ct-btn-light:hover,
+.app-main .admin-btn-secondary:hover {
+    background: #f9e9ed;
+    color: var(--bordeaux-dark);
+}
+
+/* Champs de formulaire */
+.app-main .ct-field input:not([type="checkbox"]):not([type="radio"]),
+.app-main .ct-field select,
+.app-main .ct-field textarea,
+.app-main .admin-input,
+.app-main .admin-select {
+    padding: 10px 14px;
+    border: 1px solid var(--sage-light);
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Alignement des barres de recherche */
+.app-main .directory-search {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+}

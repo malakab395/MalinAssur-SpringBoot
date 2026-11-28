@@ -1,45 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>${not empty targetUser ? 'Modifier' : 'Créer'} un utilisateur - Malin'Assur</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/contracts.css">
-    <style>
-        .form-panel {
-            max-width: 580px;
-            background: white;
-            padding: 32px;
-            border-radius: var(--radius);
-            border: 1px solid #eee5dc;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-        .field select {
-            width: 100%;
-            padding: 12px 14px;
-            font: inherit;
-            color: var(--text);
-            background: rgba(255, 255, 255, .85);
-            border: 1px solid var(--sage-light);
-            border-radius: 10px;
-            outline: none;
-        }
-        .admin-btn {
-            display: inline-block;
-            width: auto;
-            padding: 11px 20px;
-        }
-        .admin-btn-secondary {
-            background: white;
-            color: var(--bordeaux);
-            border: 1px solid rgba(107, 30, 46, 0.35);
-        }
-    </style>
-</head>
-<body>
-
+<%@ include file="../includes/header.jsp" %>
 <jsp:include page="/WEB-INF/views/includes/navbar.jsp"/>
 
 <div class="app-layout">

@@ -1,64 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Gestion des utilisateurs - Malin'Assur</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/contracts.css">
-    <style>
-        .admin-btn {
-            display: inline-block;
-            width: auto;
-            padding: 9px 16px;
-            font-size: 0.85rem;
-        }
-        .admin-btn-secondary {
-            background: white;
-            color: var(--bordeaux);
-            border: 1px solid rgba(107, 30, 46, 0.35);
-        }
-        .admin-btn-secondary:hover {
-            background: #f9e9ed;
-            color: var(--bordeaux-dark);
-            box-shadow: none;
-        }
-        .admin-table-wrap {
-            background: white;
-            border-radius: var(--radius);
-            border: 1px solid #eee5dc;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            overflow-x: auto;
-        }
-        .admin-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .admin-table th, .admin-table td {
-            padding: 14px 16px;
-            text-align: left;
-            border-bottom: 1px solid #f0e8df;
-        }
-        .admin-table th {
-            background: #fbf9f4;
-            color: var(--sage-dark);
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        .admin-input, .admin-select {
-            padding: 10px 14px;
-            border: 1px solid var(--sage-light);
-            border-radius: 10px;
-            font: inherit;
-            background: white;
-            color: var(--text);
-        }
-    </style>
-</head>
-<body>
-
+<%@ include file="../includes/header.jsp" %>
 <jsp:include page="/WEB-INF/views/includes/navbar.jsp"/>
 
 <div class="app-layout">
@@ -92,9 +34,9 @@
 
         <!-- Barre de recherche et filtre -->
         <form method="get" action="${pageContext.request.contextPath}/admin/users"
-              style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;">
+            class="directory-search">
             <input type="text" name="q" value="<c:out value='${keyword}'/>" class="admin-input"
-                   placeholder="Rechercher par nom, prénom ou e-mail..." style="flex: 1; min-width: 240px;">
+                   placeholder="Rechercher par nom, prénom ou e-mail...">
             <select name="role" class="admin-select">
                 <option value="">Tous les rôles</option>
                 <c:forEach var="r" items="${roles}">
