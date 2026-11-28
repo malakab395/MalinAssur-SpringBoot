@@ -19,8 +19,8 @@ import jakarta.servlet.http.HttpSession;
 
 /**
  * Contrôleur de l'assistant IA côté client (/client/chatbot).
- * Étape 3 : authentification par session, isolation de l'historique par client,
- * validation de la saisie et appel à AssistantService avec les données PostgreSQL du client.
+ * Gère l'authentification par session, l'isolation de l'historique par client,
+ * la validation de la saisie et l'appel à AssistantService avec les données PostgreSQL du client.
  */
 @WebServlet("/client/chatbot")
 public class ClientChatbotServlet extends HttpServlet {

@@ -19,7 +19,7 @@ import fr.cytech.malinassur.exception.BusinessException;
 
 /**
  * Service gérant la communication avec la Gemini API de Google.
- * Étape 3 : combine les connaissances générales MalinAssur et le contexte
+ * Combine les connaissances générales MalinAssur et le contexte
  * en lecture seule du client connecté fourni par AssistantContextService.
  */
 public class AssistantService {
