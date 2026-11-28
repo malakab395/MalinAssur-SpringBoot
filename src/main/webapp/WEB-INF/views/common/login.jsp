@@ -1,5 +1,4 @@
-java -ver<%@ page contentType="text/html;charset=UTF-8" language="java" pageEncoding="UTF-8" %>
-<!DOCTYPE html>
+<%@ page contentType="text/html;charset=UTF-8" language="java" pageEncoding="UTF-8" %><!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
@@ -9,8 +8,9 @@ java -ver<%@ page contentType="text/html;charset=UTF-8" language="java" pageEnco
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
-<body>
-  <main class="center-page">
+<body class="auth-page">
+
+  <jsp:include page="/WEB-INF/views/includes/navbar.jsp"/>  <main class="center-page">
     <section class="card">
       <img class="logo" src="${pageContext.request.contextPath}/img/logo.png" alt="Malin’Assur">
 
@@ -52,6 +52,10 @@ java -ver<%@ page contentType="text/html;charset=UTF-8" language="java" pageEnco
 
       <div class="divider">◆</div>
       <p class="card-footer">Pas encore de compte ? <a href="${pageContext.request.contextPath}/register">Créer un compte</a></p>
+        <a class="auth-back"
+          href="${pageContext.request.contextPath}/">
+            ← Retour à l'accueil
+        </a>
     </section>
   </main>
 

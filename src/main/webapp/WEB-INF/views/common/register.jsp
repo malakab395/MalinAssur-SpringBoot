@@ -9,7 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="auth-page">
+
+  <jsp:include page="/WEB-INF/views/includes/navbar.jsp"/>
   <main class="center-page">
     <section class="card" style="max-width: 480px;">
       <img class="logo" src="${pageContext.request.contextPath}/img/logo.png" alt="Malin’Assur">
@@ -53,6 +55,10 @@
 
       <div class="divider">◆</div>
       <p class="card-footer">Déjà inscrit ? <a href="${pageContext.request.contextPath}/login">Se connecter</a></p>
+        <a class="auth-back"
+          href="${pageContext.request.contextPath}/">
+            ← Retour à l'accueil
+        </a>
     </section>
   </main>
 </body>
