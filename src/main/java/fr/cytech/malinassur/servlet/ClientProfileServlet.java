@@ -108,11 +108,17 @@ public class ClientProfileServlet extends HttpServlet {
             return null;
         }
 
-        if (user.getRole() != UserRole.CLIENT || !user.isActive()) {
+        if (!user.isActive() || (user.getRole() != UserRole.CLIENT && user.getRole() != UserRole.AGENT)) {
             resp.sendError(
                     HttpServletResponse.SC_FORBIDDEN,
-                    "Accès réservé aux clients."
+                    "Accès non autorisé."
             );
+            return null;
+        }
+
+        Object sessionUserId = session.getAttribute("userId");
+        if (sessionUserId instanceof Long id && !id.equals(user.getId())) {
+            resp.sendRedirect(req.getContextPath() + "/login");
             return null;
         }
 
