@@ -21,7 +21,7 @@ import fr.cytech.malinassur.service.ContractService;
  *   GET /client/contracts/details?id=   → détail d'un de mes contrats
  *   GET /client/guarantees              → mes garanties (par contrat actif)
  */
-@WebServlet({"/client/contracts", "/client/contracts/details", "/client/guarantees"})
+// @WebServlet({"/client/contracts", "/client/contracts/details", "/client/guarantees"})
 public class ClientContractServlet extends HttpServlet {
 
     private final ContractService contracts = new ContractService();

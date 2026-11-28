@@ -17,7 +17,7 @@ import jakarta.servlet.http.HttpSession;
  * Contrôleur des tableaux de bord statistiques Administrateur et Agent.
  * Alimente les vues existantes à partir des calculs de StatisticsService.
  */
-@WebServlet({"/admin/dashboard", "/agent/dashboard"})
+//@WebServlet({"/admin/dashboard", "/agent/dashboard"})
 public class DashboardStatsServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;

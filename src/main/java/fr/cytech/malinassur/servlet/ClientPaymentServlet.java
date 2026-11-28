@@ -15,7 +15,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-@WebServlet("/client/payments")
+//@WebServlet("/client/payments")
 public class ClientPaymentServlet extends HttpServlet {
 
     private final PaymentService paymentService = new PaymentService();

@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-@WebServlet("/agent/clients")
+//@WebServlet("/agent/clients")
 public class AgentClientServlet extends HttpServlet {
 
     private final AppUserDao userDao = new AppUserDao();

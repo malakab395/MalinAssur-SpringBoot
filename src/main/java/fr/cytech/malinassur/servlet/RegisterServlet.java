@@ -10,7 +10,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import fr.cytech.malinassur.exception.BusinessException;
 import fr.cytech.malinassur.service.AuthService;
 
-@WebServlet("/register")
+//@WebServlet("/register")
 public class RegisterServlet extends HttpServlet {
 
     private final AuthService authService = new AuthService();

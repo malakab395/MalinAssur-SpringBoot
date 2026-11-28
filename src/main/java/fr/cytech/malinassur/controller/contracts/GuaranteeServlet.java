@@ -22,7 +22,7 @@ import fr.cytech.malinassur.service.CatalogService;
  *   POST /agent/guarantees/delete     → supprime (ou désactive si déjà utilisée dans un contrat)
  *   (mêmes URL en /admin/guarantees/...)
  */
-@WebServlet({"/agent/guarantees/*", "/admin/guarantees/*"})
+// @WebServlet({"/agent/guarantees/*", "/admin/guarantees/*"})
 public class GuaranteeServlet extends HttpServlet {
 
     private final CatalogService catalog = new CatalogService();

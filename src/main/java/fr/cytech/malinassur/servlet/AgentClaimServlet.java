@@ -16,7 +16,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-@WebServlet("/agent/claims")
+//@WebServlet("/agent/claims")
 public class AgentClaimServlet extends HttpServlet {
 
     private final ClaimService claimService = new ClaimService();

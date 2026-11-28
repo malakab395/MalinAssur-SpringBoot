@@ -26,7 +26,7 @@ import fr.cytech.malinassur.service.ContractService;
  *   POST /agent/contracts/save       → enregistre (création si pas d'id, sinon modification)
  *   POST /agent/contracts/status     → op = activate | suspend | terminate | renew | assign
  */
-@WebServlet("/agent/contracts/*")
+// @WebServlet("/agent/contracts/*")
 public class AgentContractServlet extends HttpServlet {
 
     private final ContractService contracts = new ContractService();

@@ -22,7 +22,7 @@ import jakarta.servlet.http.HttpSession;
  * Gère l'authentification par session, l'isolation de l'historique par client,
  * la validation de la saisie et l'appel à AssistantService avec les données PostgreSQL du client.
  */
-@WebServlet("/client/chatbot")
+// @WebServlet("/client/chatbot")
 public class ClientChatbotServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
@@ -290,3 +290,4 @@ public class ClientChatbotServlet extends HttpServlet {
         return sb.toString();
     }
 }
+

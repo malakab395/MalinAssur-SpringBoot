@@ -13,7 +13,7 @@ import fr.cytech.malinassur.model.AppUser;
 import fr.cytech.malinassur.model.UserRole;
 import fr.cytech.malinassur.service.AuthService;
 
-@WebServlet("/login")
+//@WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 
     private final AuthService authService = new AuthService();

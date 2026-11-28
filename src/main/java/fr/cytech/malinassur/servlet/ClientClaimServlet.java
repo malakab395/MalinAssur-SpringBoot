@@ -20,7 +20,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
 
-@WebServlet("/client/claims")
+//@WebServlet("/client/claims")
 @MultipartConfig(
         fileSizeThreshold = 1024 * 1024,      // 1 Mo en mémoire avant écriture disque
         maxFileSize = 10 * 1024 * 1024,       // 10 Mo par fichier

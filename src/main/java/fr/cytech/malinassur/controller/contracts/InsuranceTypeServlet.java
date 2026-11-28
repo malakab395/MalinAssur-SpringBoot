@@ -27,7 +27,7 @@ import fr.cytech.malinassur.service.CatalogService;
  *   POST /admin/insurance-types/offer        → ajoute / met à jour une garantie dans le catalogue d'un type
  *   POST /admin/insurance-types/withdraw     → retire une garantie du catalogue d'un type
  */
-@WebServlet("/admin/insurance-types/*")
+// @WebServlet("/admin/insurance-types/*")
 public class InsuranceTypeServlet extends HttpServlet {
 
     private final CatalogService catalog = new CatalogService();

@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-@WebServlet("/client/profile")
+//@WebServlet("/client/profile")
 public class ClientProfileServlet extends HttpServlet {
 
     private final ClientProfileService profileService =

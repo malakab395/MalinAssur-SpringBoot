@@ -18,7 +18,7 @@ import fr.cytech.malinassur.service.ContractService;
  *   GET /admin/contracts          → liste + recherche
  *   GET /admin/contracts?id=12    → fiche du contrat
  */
-@WebServlet("/admin/contracts")
+// @WebServlet("/admin/contracts")
 public class AdminContractServlet extends HttpServlet {
 
     private final ContractService contracts = new ContractService();
