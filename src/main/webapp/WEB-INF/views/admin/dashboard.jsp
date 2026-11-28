@@ -89,7 +89,7 @@
                     </svg>
                 </span>
 
-                <p>Primes encaissées</p>
+                <p>Paiements encaissés</p>
                 <strong><c:out value="${totalPremiums}" default="—"/>${not empty totalPremiums ? ' €' : ''}</strong>
 
                 <a href="#financial-performance">
@@ -133,7 +133,7 @@
                 </div>
 
                 <div class="performance-row">
-                    <span>Primes encaissées</span>
+                    <span>Paiements encaissés</span>
                     <strong><c:out value="${totalPremiums}" default="—"/>${not empty totalPremiums ? ' €' : ''}</strong>
                 </div>
 
@@ -143,7 +143,7 @@
                 </div>
 
                 <div class="performance-row performance-total">
-                    <span>Solde technique simplifié</span>
+                    <span>Solde (encaissements - indemnisations)</span>
                     <strong><c:out value="${technicalBalance}" default="—"/>${not empty technicalBalance ? ' €' : ''}</strong>
                 </div>
 

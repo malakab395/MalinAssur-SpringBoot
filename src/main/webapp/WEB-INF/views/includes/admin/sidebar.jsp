@@ -19,6 +19,17 @@
 
     <nav class="sidebar-menu" aria-label="Navigation administrateur">
 
+        <a href="${pageContext.request.contextPath}/admin/dashboard"
+           class="sidebar-link <%= adminPath.contains("/admin/dashboard") ? "active" : "" %>">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            Tableau de bord
+        </a>
+
         <a href="${pageContext.request.contextPath}/admin/users"
            class="sidebar-link <%= adminUsers ? "active" : "" %>">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
