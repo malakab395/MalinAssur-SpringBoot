@@ -19,8 +19,8 @@ import jakarta.servlet.http.HttpSession;
 
 /**
  * Contrôleur de l'assistant IA côté client (/client/chatbot).
- * Étape 2 : validation de la saisie, historique limité en session
- * et appel à AssistantService (Gemini API).
+ * Étape 3 : authentification par session, isolation de l'historique par client,
+ * validation de la saisie et appel à AssistantService avec les données PostgreSQL du client.
  */
 @WebServlet("/client/chatbot")
 public class ClientChatbotServlet extends HttpServlet {
@@ -29,6 +29,7 @@ public class ClientChatbotServlet extends HttpServlet {
 
     private static final String VIEW_PATH = "/WEB-INF/views/client/assistant.jsp";
     private static final String SESSION_HISTORY_KEY = "chatHistory";
+    private static final String SESSION_HISTORY_USER_ID_KEY = "chatHistoryUserId";
     private static final String SESSION_ERROR_KEY = "chatError";
     private static final int MAX_QUESTION_LENGTH = 500;
     private static final int MAX_HISTORY_MESSAGES = 20;
@@ -49,7 +50,7 @@ public class ClientChatbotServlet extends HttpServlet {
         }
 
         HttpSession session = req.getSession();
-        List<ChatMessage> history = getOrCreateHistory(session);
+        List<ChatMessage> history = getOrCreateHistory(session, user.getId());
 
         req.setAttribute("clientFirstName", user.getFirstName());
         req.setAttribute("chatHistory", history);
@@ -83,8 +84,9 @@ public class ClientChatbotServlet extends HttpServlet {
         }
 
         try {
-            String assistantReply = assistantService.askGeneralQuestion(question);
-            List<ChatMessage> history = getOrCreateHistory(session);
+            // L'identifiant vient exclusivement de la session authentifiée (jamais du formulaire)
+            String assistantReply = assistantService.askForClient(user.getId(), question);
+            List<ChatMessage> history = getOrCreateHistory(session, user.getId());
             addMessage(history, new ChatMessage("CLIENT", question));
             addMessage(history, new ChatMessage("ASSISTANT", assistantReply));
         } catch (BusinessException e) {
@@ -97,6 +99,11 @@ public class ClientChatbotServlet extends HttpServlet {
     private AppUser getAuthenticatedUser(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         HttpSession session = req.getSession(false);
         if (session != null && session.getAttribute("user") instanceof AppUser user && user.getId() != null) {
+            Object sessionUserId = session.getAttribute("userId");
+            if (sessionUserId instanceof Long id && !id.equals(user.getId())) {
+                resp.sendRedirect(req.getContextPath() + "/login");
+                return null;
+            }
             return user;
         }
         resp.sendRedirect(req.getContextPath() + "/login");
@@ -104,14 +111,18 @@ public class ClientChatbotServlet extends HttpServlet {
     }
 
     @SuppressWarnings("unchecked")
-    private List<ChatMessage> getOrCreateHistory(HttpSession session) {
+    private List<ChatMessage> getOrCreateHistory(HttpSession session, Long userId) {
+        Object ownerId = session.getAttribute(SESSION_HISTORY_USER_ID_KEY);
         Object attr = session.getAttribute(SESSION_HISTORY_KEY);
-        if (attr instanceof List<?>) {
+
+        if (userId.equals(ownerId) && attr instanceof List<?>) {
             return (List<ChatMessage>) attr;
         }
-        List<ChatMessage> history = new ArrayList<>();
-        session.setAttribute(SESSION_HISTORY_KEY, history);
-        return history;
+
+        List<ChatMessage> freshHistory = new ArrayList<>();
+        session.setAttribute(SESSION_HISTORY_USER_ID_KEY, userId);
+        session.setAttribute(SESSION_HISTORY_KEY, freshHistory);
+        return freshHistory;
     }
 
     private void addMessage(List<ChatMessage> history, ChatMessage message) {
