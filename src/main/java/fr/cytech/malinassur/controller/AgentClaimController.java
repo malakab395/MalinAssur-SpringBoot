@@ -24,7 +24,11 @@ import org.springframework.http.HttpStatus;
 @Controller
 public class AgentClaimController {
 
-    private final ClaimService claimService = new ClaimService();
+    public AgentClaimController(ClaimService claimService) {
+        this.claimService = claimService;
+    }
+
+    private final ClaimService claimService;
 
     @GetMapping("/agent/claims")
     public String claims(HttpServletRequest req, Model model) {

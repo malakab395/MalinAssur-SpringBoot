@@ -12,8 +12,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import fr.cytech.malinassur.dao.UserLookupDao;
-import fr.cytech.malinassur.dto.UserSummary;
+import fr.cytech.malinassur.model.AppUser;
+
 import fr.cytech.malinassur.exception.BusinessException;
 
 /**
@@ -126,23 +126,21 @@ final class WebHelper {
     // Utilisateur connecté
     // ------------------------------------------------------------------
 
-    /**
-     * Id de l'utilisateur connecté.
-     * Convention à valider avec la personne 1 (authentification) : après la connexion,
-     * la LoginServlet fait session.setAttribute("userId", id).
-     *
-     * ⚠️ TEMPORAIRE : tant que la connexion n'existe pas, on prend le premier
-     *    utilisateur du rôle demandé (ex : Claire Dupont pour CLIENT), pour pouvoir tester.
-     *    À SUPPRIMER quand le module 1 est prêt.
-     */
+    /** Identifiant de l'utilisateur authentifie. */
     static Long currentUserId(HttpServletRequest req, String role) {
-        HttpSession session = req.getSession();
-        Object id = session.getAttribute("userId");
-        if (id instanceof Long l) return l;
-        if (id instanceof Number n) return n.longValue();
 
-        List<UserSummary> users = new UserLookupDao().findByRole(role);
-        if (users.isEmpty()) throw new BusinessException("Aucun utilisateur " + role + " en base.");
-        return users.get(0).getId();
+        HttpSession session = req.getSession(false);
+
+        if (session == null
+                || !(session.getAttribute("user") instanceof AppUser user)
+                || !user.isActive()
+                || user.getId() == null
+                || user.getRole() == null
+                || !user.getRole().name().equals(role)) {
+
+            throw new BusinessException("Acces non autorise.");
+        }
+
+        return user.getId();
     }
 }

@@ -17,7 +17,11 @@ import fr.cytech.malinassur.service.AuthService;
 @Controller
 public class AuthController {
 
-    private final AuthService authService = new AuthService();
+    public AuthController(AuthService authService) {
+        this.authService = authService;
+    }
+
+    private final AuthService authService;
 
     // ==================== CONNEXION ====================
 

@@ -1,5 +1,7 @@
 package fr.cytech.malinassur.dao;
 
+import org.springframework.stereotype.Repository;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,6 +15,7 @@ import fr.cytech.malinassur.model.AppUser;
  * dans les pages contrats. Requêtes SQL natives sur app_user : fonctionne même
  * tant que la classe AppUser du module 1 ne contient que l'id.
  */
+@Repository
 public class UserLookupDao extends BaseDao<AppUser> {
 
     private static final String SELECT =

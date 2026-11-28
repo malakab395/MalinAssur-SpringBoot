@@ -21,7 +21,11 @@ import org.springframework.http.HttpStatus;
 @Controller
 public class AdminClaimController {
 
-    private final ClaimService claimService = new ClaimService();
+    public AdminClaimController(ClaimService claimService) {
+        this.claimService = claimService;
+    }
+
+    private final ClaimService claimService;
 
     @GetMapping("/admin/claims")
     public String claims(HttpServletRequest req, Model model) {

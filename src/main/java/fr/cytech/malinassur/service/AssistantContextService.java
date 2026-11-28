@@ -1,5 +1,7 @@
 package fr.cytech.malinassur.service;
 
+import org.springframework.stereotype.Service;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -16,15 +18,27 @@ import fr.cytech.malinassur.model.Coverage;
  * Construit un contexte textuel compact et strictement en lecture seule à partir
  * des données PostgreSQL du seul client connecté, en réutilisant les services existants.
  */
+@Service
 public class AssistantContextService {
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public AssistantContextService(ContractService contractService, ClaimService claimService, CatalogService catalogService) {
+        this.contractService = contractService;
+        this.claimService = claimService;
+        this.catalogService = catalogService;
+    }
+
+    public AssistantContextService() {
+        this(new ContractService(), new ClaimService(), new CatalogService());
+    }
 
     private static final int MAX_CONTRACTS_IN_CONTEXT = 10;
     private static final int MAX_CLAIMS_IN_CONTEXT = 5;
     private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ISO_LOCAL_DATE;
 
-    private final ContractService contractService = new ContractService();
-    private final ClaimService claimService = new ClaimService();
-    private final CatalogService catalogService = new CatalogService();
+    private final ContractService contractService;
+    private final ClaimService claimService;
+    private final CatalogService catalogService;
 
     /**
      * Récupère uniquement les contrats, sinistres et garanties utiles du client authentifié.

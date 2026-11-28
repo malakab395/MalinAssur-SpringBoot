@@ -1,5 +1,7 @@
 package fr.cytech.malinassur.service;
 
+import org.springframework.stereotype.Service;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -25,7 +27,19 @@ import fr.cytech.malinassur.model.ContractStatus;
 import fr.cytech.malinassur.model.SupportingDocument;
 import jakarta.servlet.http.Part;
 
+@Service
 public class ClaimService {
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public ClaimService(ClaimDao claimDao, ContractDao contractDao, SupportingDocumentDao documentDao) {
+        this.claimDao = claimDao;
+        this.contractDao = contractDao;
+        this.documentDao = documentDao;
+    }
+
+    public ClaimService() {
+        this(new ClaimDao(), new ContractDao(), new SupportingDocumentDao());
+    }
 
     private static final long MAX_FILE_SIZE = 10L * 1024 * 1024; // 10 Mo
     private static final Set<String> ALLOWED_MIME_TYPES = Set.of(
@@ -35,9 +49,9 @@ public class ClaimService {
             "image/webp"
     );
 
-    private final ClaimDao claimDao = new ClaimDao();
-    private final ContractDao contractDao = new ContractDao();
-    private final SupportingDocumentDao documentDao = new SupportingDocumentDao();
+    private final ClaimDao claimDao;
+    private final ContractDao contractDao;
+    private final SupportingDocumentDao documentDao;
 
     // =====================================================================
     // ESPACE CLIENT : DÉCLARATION & PIÈCES JUSTIFICATIVES

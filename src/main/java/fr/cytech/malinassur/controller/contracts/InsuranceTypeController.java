@@ -32,7 +32,11 @@ import fr.cytech.malinassur.service.CatalogService;
 @Controller
 public class InsuranceTypeController {
 
-    private final CatalogService catalog = new CatalogService();
+    public InsuranceTypeController(CatalogService catalog) {
+        this.catalog = catalog;
+    }
+
+    private final CatalogService catalog;
 
     @GetMapping("/admin/insurance-types")
     public void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

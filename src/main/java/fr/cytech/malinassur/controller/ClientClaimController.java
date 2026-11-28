@@ -27,8 +27,13 @@ import org.springframework.http.HttpStatus;
 @Controller
 public class ClientClaimController {
 
-    private final ClaimService claimService = new ClaimService();
-    private final ContractDao contractDao = new ContractDao();
+    public ClientClaimController(ClaimService claimService, ContractDao contractDao) {
+        this.claimService = claimService;
+        this.contractDao = contractDao;
+    }
+
+    private final ClaimService claimService;
+    private final ContractDao contractDao;
 
     @GetMapping("/client/claims")
     public String claims(HttpServletRequest req, Model model) {

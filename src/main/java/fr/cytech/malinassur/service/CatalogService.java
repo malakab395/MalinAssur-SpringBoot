@@ -1,5 +1,7 @@
 package fr.cytech.malinassur.service;
 
+import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -14,10 +16,21 @@ import fr.cytech.malinassur.model.InsuranceTypeCoverage;
  * Gestion du "catalogue" : types d'assurance + garanties + leurs liens.
  * Toutes les vérifications sont faites ici, côté serveur.
  */
+@Service
 public class CatalogService {
 
-    private final InsuranceTypeDao typeDao = new InsuranceTypeDao();
-    private final CoverageDao coverageDao = new CoverageDao();
+    @org.springframework.beans.factory.annotation.Autowired
+    public CatalogService(InsuranceTypeDao typeDao, CoverageDao coverageDao) {
+        this.typeDao = typeDao;
+        this.coverageDao = coverageDao;
+    }
+
+    public CatalogService() {
+        this(new InsuranceTypeDao(), new CoverageDao());
+    }
+
+    private final InsuranceTypeDao typeDao;
+    private final CoverageDao coverageDao;
 
     // ---------------- Types d'assurance (admin) ----------------
 

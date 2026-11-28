@@ -1,14 +1,26 @@
 package fr.cytech.malinassur.service;
 
+import org.springframework.stereotype.Service;
+
 import java.util.List;
 import fr.cytech.malinassur.dao.AppUserDao;
 import fr.cytech.malinassur.exception.BusinessException;
 import fr.cytech.malinassur.model.AppUser;
 import fr.cytech.malinassur.model.UserRole;
 
+@Service
 public class UserAdminService {
 
-    private final AppUserDao userDao = new AppUserDao();
+    @org.springframework.beans.factory.annotation.Autowired
+    public UserAdminService(AppUserDao userDao) {
+        this.userDao = userDao;
+    }
+
+    public UserAdminService() {
+        this(new AppUserDao());
+    }
+
+    private final AppUserDao userDao;
 
     public List<AppUser> listUsers(String keyword, String roleFilter) {
         UserRole role = parseRole(roleFilter);

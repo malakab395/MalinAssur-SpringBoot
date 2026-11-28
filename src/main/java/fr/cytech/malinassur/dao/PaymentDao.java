@@ -1,10 +1,13 @@
 package fr.cytech.malinassur.dao;
 
+import org.springframework.stereotype.Repository;
+
 import java.util.List;
 import java.util.Optional;
 import fr.cytech.malinassur.model.Payment;
 import fr.cytech.malinassur.model.PaymentStatus;
 
+@Repository
 public class PaymentDao extends BaseDao<Payment> {
 
     public PaymentDao() {

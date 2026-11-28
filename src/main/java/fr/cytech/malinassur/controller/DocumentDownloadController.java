@@ -23,8 +23,11 @@ import org.springframework.http.ContentDisposition;
 @Controller
 public class DocumentDownloadController {
 
-    private final SupportingDocumentDao documentDao =
-            new SupportingDocumentDao();
+    public DocumentDownloadController(SupportingDocumentDao documentDao) {
+        this.documentDao = documentDao;
+    }
+
+    private final SupportingDocumentDao documentDao;
 
     @GetMapping("/documents/download")
     public void download(HttpServletRequest req,

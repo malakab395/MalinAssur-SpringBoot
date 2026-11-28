@@ -1,9 +1,12 @@
 package fr.cytech.malinassur.dao;
 
+import org.springframework.stereotype.Repository;
+
 import java.util.List;
 
 import fr.cytech.malinassur.model.Coverage;
 
+@Repository
 public class CoverageDao extends BaseDao<Coverage> {
 
     public CoverageDao() {

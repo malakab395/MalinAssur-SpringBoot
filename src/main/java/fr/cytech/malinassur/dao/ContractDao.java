@@ -1,5 +1,7 @@
 package fr.cytech.malinassur.dao;
 
+import org.springframework.stereotype.Repository;
+
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -8,6 +10,7 @@ import java.util.Map;
 import fr.cytech.malinassur.model.Contract;
 import fr.cytech.malinassur.model.ContractStatus;
 
+@Repository
 public class ContractDao extends BaseDao<Contract> {
 
     public ContractDao() {

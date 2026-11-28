@@ -1,10 +1,13 @@
 package fr.cytech.malinassur.dao;
 
+import org.springframework.stereotype.Repository;
+
 import java.util.List;
 import java.util.Optional;
 import fr.cytech.malinassur.model.Claim;
 import fr.cytech.malinassur.model.ClaimStatus;
 
+@Repository
 public class ClaimDao extends BaseDao<Claim> {
 
     public ClaimDao() {

@@ -25,8 +25,13 @@ import org.springframework.http.HttpStatus;
 @Controller
 public class PaymentController {
 
-    private final PaymentService paymentService = new PaymentService();
-    private final ContractDao contractDao = new ContractDao();
+    public PaymentController(PaymentService paymentService, ContractDao contractDao) {
+        this.paymentService = paymentService;
+        this.contractDao = contractDao;
+    }
+
+    private final PaymentService paymentService;
+    private final ContractDao contractDao;
 
     // ==================== CLIENT ====================
 

@@ -1,10 +1,13 @@
 package fr.cytech.malinassur.dao;
 
+import org.springframework.stereotype.Repository;
+
 import java.util.List;
 import java.util.Optional;
 import fr.cytech.malinassur.model.AppUser;
 import fr.cytech.malinassur.model.UserRole;
 
+@Repository
 public class AppUserDao extends BaseDao<AppUser> {
 
     public AppUserDao() {

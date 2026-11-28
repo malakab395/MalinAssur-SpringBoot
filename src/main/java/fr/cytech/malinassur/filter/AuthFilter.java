@@ -16,28 +16,36 @@ public class AuthFilter implements Filter {
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
+
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse resp = (HttpServletResponse) response;
         HttpSession session = req.getSession(false);
 
-        AppUser user = (session != null && session.getAttribute("user") instanceof AppUser u) ? u : null;
+        AppUser user = (session != null
+                && session.getAttribute("user") instanceof AppUser u)
+                ? u : null;
 
-        if (user == null) {
+        if (user == null || !user.isActive()) {
+            if (session != null) {
+                session.invalidate();
+            }
             resp.sendRedirect(req.getContextPath() + "/login");
             return;
         }
 
-        String path = req.getRequestURI().substring(req.getContextPath().length());
+        String path = req.getServletPath();
+        UserRole role = user.getRole();
 
-        // Empêcher un CLIENT d'accéder aux espaces /agent/* et /admin/*
-        if ((path.startsWith("/agent/") || path.startsWith("/admin/")) && user.getRole() == UserRole.CLIENT) {
-            resp.sendRedirect(req.getContextPath() + "/client/dashboard");
-            return;
-        }
+        boolean forbidden =
+                (path.startsWith("/client/") && role != UserRole.CLIENT)
+                || (path.startsWith("/agent/") && role != UserRole.AGENT)
+                || (path.startsWith("/admin/") && role != UserRole.ADMIN)
+                || (path.equals("/client") && role != UserRole.CLIENT)
+                || (path.equals("/agent") && role != UserRole.AGENT)
+                || (path.equals("/admin") && role != UserRole.ADMIN);
 
-        // Empêcher un AGENT d'accéder à l'espace /admin/*
-        if (path.startsWith("/admin/") && user.getRole() != UserRole.ADMIN) {
-            resp.sendRedirect(req.getContextPath() + "/agent/claims");
+        if (forbidden) {
+            resp.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }
 

@@ -1,5 +1,7 @@
 package fr.cytech.malinassur.service;
 
+import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -15,10 +17,21 @@ import fr.cytech.malinassur.model.Payment;
 import fr.cytech.malinassur.model.PaymentMethod;
 import fr.cytech.malinassur.model.PaymentStatus;
 
+@Service
 public class PaymentService {
 
-    private final PaymentDao paymentDao = new PaymentDao();
-    private final ContractDao contractDao = new ContractDao();
+    @org.springframework.beans.factory.annotation.Autowired
+    public PaymentService(PaymentDao paymentDao, ContractDao contractDao) {
+        this.paymentDao = paymentDao;
+        this.contractDao = contractDao;
+    }
+
+    public PaymentService() {
+        this(new PaymentDao(), new ContractDao());
+    }
+
+    private final PaymentDao paymentDao;
+    private final ContractDao contractDao;
 
     /** Génère une nouvelle échéance à payer (statut EN_ATTENTE) sur un contrat. */
     public Payment createSchedule(Long contractId, BigDecimal amount, LocalDate dueDate) {

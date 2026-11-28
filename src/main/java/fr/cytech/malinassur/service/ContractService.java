@@ -1,5 +1,7 @@
 package fr.cytech.malinassur.service;
 
+import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.Year;
@@ -27,7 +29,18 @@ import fr.cytech.malinassur.model.InsuranceTypeCoverage;
  *   EXPIRE     → ACTIF (renouvellement)
  *   RESILIE    → (fin, plus rien possible)
  */
+@Service
 public class ContractService {
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public ContractService(ContractDao contractDao, InsuranceTypeDao typeDao) {
+        this.contractDao = contractDao;
+        this.typeDao = typeDao;
+    }
+
+    public ContractService() {
+        this(new ContractDao(), new InsuranceTypeDao());
+    }
 
     private static final Map<ContractStatus, Set<ContractStatus>> TRANSITIONS = Map.of(
             ContractStatus.EN_ATTENTE, Set.of(ContractStatus.ACTIF, ContractStatus.RESILIE),
@@ -37,8 +50,8 @@ public class ContractService {
             ContractStatus.RESILIE,    Set.of()
     );
 
-    private final ContractDao contractDao = new ContractDao();
-    private final InsuranceTypeDao typeDao = new InsuranceTypeDao();
+    private final ContractDao contractDao;
+    private final InsuranceTypeDao typeDao;
 
     // =====================================================================
     // CRÉATION

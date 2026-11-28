@@ -1,11 +1,14 @@
 package fr.cytech.malinassur.dao;
 
+import org.springframework.stereotype.Repository;
+
 import java.util.List;
 import java.util.Optional;
 
 import fr.cytech.malinassur.model.InsuranceType;
 import fr.cytech.malinassur.model.InsuranceTypeCoverage;
 
+@Repository
 public class InsuranceTypeDao extends BaseDao<InsuranceType> {
 
     public InsuranceTypeDao() {

@@ -1,5 +1,7 @@
 package fr.cytech.malinassur.service;
 
+import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
@@ -20,13 +22,23 @@ import fr.cytech.malinassur.dto.StatPoint;
  * Service centralisant le calcul et la préparation des statistiques
  * à partir des données PostgreSQL (strictement en lecture seule).
  */
+@Service
 public class StatisticsService {
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public StatisticsService(StatisticsDao statisticsDao) {
+        this.statisticsDao = statisticsDao;
+    }
+
+    public StatisticsService() {
+        this(new StatisticsDao());
+    }
 
     private static final int EVOLUTION_MONTHS = 6;
     private static final DateTimeFormatter MONTH_LABEL_FMT =
             DateTimeFormatter.ofPattern("MMM yyyy", Locale.FRENCH);
 
-    private final StatisticsDao statisticsDao = new StatisticsDao();
+    private final StatisticsDao statisticsDao;
 
     /**
      * Calcule l'ensemble des indicateurs et séries mensuelles pour les tableaux de bord.

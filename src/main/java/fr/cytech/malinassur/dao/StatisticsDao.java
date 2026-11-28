@@ -1,5 +1,7 @@
 package fr.cytech.malinassur.dao;
 
+import org.springframework.stereotype.Repository;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -22,6 +24,7 @@ import fr.cytech.malinassur.util.HibernateUtil;
  * DAO dédié aux requêtes d'agrégation (COUNT, SUM, GROUP BY) pour les statistiques.
  * Toutes les opérations sont strictement en lecture seule.
  */
+@Repository
 public class StatisticsDao {
 
     private <R> R read(Function<Session, R> work) {

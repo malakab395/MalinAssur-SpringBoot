@@ -31,9 +31,15 @@ import fr.cytech.malinassur.service.ContractService;
 @Controller
 public class AgentContractController {
 
-    private final ContractService contracts = new ContractService();
-    private final CatalogService catalog = new CatalogService();
-    private final UserLookupDao users = new UserLookupDao();
+    public AgentContractController(ContractService contracts, CatalogService catalog, UserLookupDao users) {
+        this.contracts = contracts;
+        this.catalog = catalog;
+        this.users = users;
+    }
+
+    private final ContractService contracts;
+    private final CatalogService catalog;
+    private final UserLookupDao users;
 
     @GetMapping({"/agent/contracts", "/agent/contracts/**"})
     public void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

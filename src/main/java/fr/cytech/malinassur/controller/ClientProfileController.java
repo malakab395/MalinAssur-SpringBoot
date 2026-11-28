@@ -19,8 +19,11 @@ import fr.cytech.malinassur.service.ClientProfileService;
 @Controller
 public class ClientProfileController {
 
-    private final ClientProfileService profileService =
-            new ClientProfileService();
+    public ClientProfileController(ClientProfileService profileService) {
+        this.profileService = profileService;
+    }
+
+    private final ClientProfileService profileService;
 
     @GetMapping("/client/profile")
     public String profile(HttpServletRequest req, Model model) {

@@ -1,5 +1,7 @@
 package fr.cytech.malinassur.service;
 
+import org.springframework.stereotype.Service;
+
 import fr.cytech.malinassur.dao.AppUserDao;
 import fr.cytech.malinassur.exception.BusinessException;
 import fr.cytech.malinassur.model.AppUser;
@@ -7,9 +9,19 @@ import fr.cytech.malinassur.model.UserRole;
 
 import java.util.Locale;
 
+@Service
 public class ClientProfileService {
 
-    private final AppUserDao userDao = new AppUserDao();
+    @org.springframework.beans.factory.annotation.Autowired
+    public ClientProfileService(AppUserDao userDao) {
+        this.userDao = userDao;
+    }
+
+    public ClientProfileService() {
+        this(new AppUserDao());
+    }
+
+    private final AppUserDao userDao;
 
     public AppUser updateProfile(Long userId, String firstName,
                                  String lastName, String email) {

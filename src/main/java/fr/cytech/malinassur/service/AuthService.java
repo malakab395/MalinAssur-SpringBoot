@@ -1,5 +1,7 @@
 package fr.cytech.malinassur.service;
 
+import org.springframework.stereotype.Service;
+
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -13,9 +15,19 @@ import fr.cytech.malinassur.exception.BusinessException;
 import fr.cytech.malinassur.model.AppUser;
 import fr.cytech.malinassur.model.UserRole;
 
+@Service
 public class AuthService {
 
-    private final AppUserDao userDao = new AppUserDao();
+    @org.springframework.beans.factory.annotation.Autowired
+    public AuthService(AppUserDao userDao) {
+        this.userDao = userDao;
+    }
+
+    public AuthService() {
+        this(new AppUserDao());
+    }
+
+    private final AppUserDao userDao;
 
     /** Inscrit un nouvel utilisateur avec le rôle CLIENT (hash BCrypt). */
     public AppUser registerClient(String firstName, String lastName, String email, String rawPassword, String confirmPassword) {

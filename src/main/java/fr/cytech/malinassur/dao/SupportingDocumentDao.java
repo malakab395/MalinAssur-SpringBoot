@@ -1,11 +1,14 @@
 
 package fr.cytech.malinassur.dao;
 
+import org.springframework.stereotype.Repository;
+
 import java.util.List;
 import java.util.Optional;
 
 import fr.cytech.malinassur.model.SupportingDocument;
 
+@Repository
 public class SupportingDocumentDao extends BaseDao<SupportingDocument> {
 
     public SupportingDocumentDao() {

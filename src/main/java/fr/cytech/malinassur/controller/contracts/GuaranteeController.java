@@ -27,7 +27,11 @@ import fr.cytech.malinassur.service.CatalogService;
 @Controller
 public class GuaranteeController {
 
-    private final CatalogService catalog = new CatalogService();
+    public GuaranteeController(CatalogService catalog) {
+        this.catalog = catalog;
+    }
+
+    private final CatalogService catalog;
 
     /** "agent" ou "admin", selon l'URL appelée. */
     private static String role(HttpServletRequest req) {

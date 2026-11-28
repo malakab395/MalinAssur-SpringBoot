@@ -1,5 +1,7 @@
 package fr.cytech.malinassur.service;
 
+import org.springframework.stereotype.Service;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -22,6 +24,7 @@ import fr.cytech.malinassur.exception.BusinessException;
  * Combine les connaissances générales MalinAssur et le contexte
  * en lecture seule du client connecté fourni par AssistantContextService.
  */
+@Service
 public class AssistantService {
 
     private static final String ENV_API_KEY = "GEMINI_API_KEY";
@@ -73,10 +76,15 @@ public class AssistantService {
     private final AssistantContextService contextService;
 
     public AssistantService() {
+        this(new AssistantContextService());
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public AssistantService(AssistantContextService contextService) {
         this.httpClient = HttpClient.newBuilder()
                 .connectTimeout(CONNECT_TIMEOUT)
                 .build();
-        this.contextService = new AssistantContextService();
+        this.contextService = contextService;
     }
 
     /**

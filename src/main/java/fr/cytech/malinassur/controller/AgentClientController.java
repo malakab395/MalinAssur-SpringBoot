@@ -19,7 +19,11 @@ import fr.cytech.malinassur.model.UserRole;
 @Controller
 public class AgentClientController {
 
-    private final AppUserDao userDao = new AppUserDao();
+    public AgentClientController(AppUserDao userDao) {
+        this.userDao = userDao;
+    }
+
+    private final AppUserDao userDao;
 
     @GetMapping("/agent/clients")
     public String clients(HttpServletRequest req, Model model) {

@@ -19,8 +19,11 @@ import org.springframework.http.HttpStatus;
 @Controller
 public class AdminUserController {
 
-    private final UserAdminService userAdminService =
-            new UserAdminService();
+    public AdminUserController(UserAdminService userAdminService) {
+        this.userAdminService = userAdminService;
+    }
+
+    private final UserAdminService userAdminService;
 
     @GetMapping("/admin/users")
     public String users(HttpServletRequest req, Model model) {

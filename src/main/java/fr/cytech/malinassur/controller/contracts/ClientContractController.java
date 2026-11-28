@@ -26,7 +26,11 @@ import fr.cytech.malinassur.service.ContractService;
 @Controller
 public class ClientContractController {
 
-    private final ContractService contracts = new ContractService();
+    public ClientContractController(ContractService contracts) {
+        this.contracts = contracts;
+    }
+
+    private final ContractService contracts;
 
     @GetMapping({"/client/contracts", "/client/contracts/details", "/client/guarantees"})
     public void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

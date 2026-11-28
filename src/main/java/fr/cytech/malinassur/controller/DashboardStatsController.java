@@ -18,8 +18,11 @@ import org.springframework.http.HttpStatus;
 @Controller
 public class DashboardStatsController {
 
-    private final StatisticsService statisticsService =
-            new StatisticsService();
+    public DashboardStatsController(StatisticsService statisticsService) {
+        this.statisticsService = statisticsService;
+    }
+
+    private final StatisticsService statisticsService;
 
     @GetMapping("/admin/dashboard")
     public String adminDashboard(HttpServletRequest req, Model model) {

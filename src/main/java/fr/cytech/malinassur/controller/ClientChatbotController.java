@@ -27,6 +27,10 @@ import jakarta.servlet.http.HttpSession;
 @Controller
 public class ClientChatbotController {
 
+    public ClientChatbotController(AssistantService assistantService) {
+        this.assistantService = assistantService;
+    }
+
     private static final long serialVersionUID = 1L;
 
     private static final String VIEW_PATH = "/WEB-INF/views/client/assistant.jsp";
@@ -42,7 +46,7 @@ public class ClientChatbotController {
     private static final Pattern ITALIC_PATTERN = Pattern.compile("(?<!\\*)\\*([^*\\s][^*]*?)\\*(?!\\*)");
     private static final Pattern CODE_PATTERN = Pattern.compile("`([^`]+)`");
 
-    private final AssistantService assistantService = new AssistantService();
+    private final AssistantService assistantService;
 
     @GetMapping("/client/chatbot")
     public void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
