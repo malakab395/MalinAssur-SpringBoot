@@ -59,21 +59,39 @@ public class DashboardStatsServlet extends HttpServlet {
     }
 
     private void populateAdminAttributes(HttpServletRequest req, DashboardStats stats) {
+        // Clients
         req.setAttribute("clientsCount", stats.getTotalClients());
+        req.setAttribute("newClientsCount", stats.getNewClientsThisMonth());
+        req.setAttribute("clientsByType", stats.getClientsByInsuranceType());
+
+        // Contrats & sinistres
         req.setAttribute("activeContractsCount", stats.getActiveContracts());
-        req.setAttribute("claimsCount", stats.getTotalClaims());
-        req.setAttribute("totalPremiums", stats.getCollectedRevenue());
         req.setAttribute("expiredContractsCount", stats.getExpiredContracts());
         req.setAttribute("terminatedContractsCount", stats.getTerminatedContracts());
+        req.setAttribute("claimsCount", stats.getTotalClaims());
+        req.setAttribute("contractsByType", stats.getContractsByTypeMap());
+        req.setAttribute("monthlyContracts", stats.getMonthlyContractsEvolution());
+
+        // Finances (réservées à l'administrateur)
+        req.setAttribute("collectedRevenue", stats.getCollectedRevenue());
+        req.setAttribute("totalPremiums", stats.getActiveContractsPremiumTotal());
         req.setAttribute("totalIndemnities", stats.getIndemnitiesPaidTotal());
         req.setAttribute("technicalBalance", stats.getNetBalance());
-        req.setAttribute("contractsByType", stats.getContractsByTypeMap());
+        req.setAttribute("monthlyRevenue", stats.getMonthlyRevenueEvolution());
     }
 
     private void populateAgentAttributes(HttpServletRequest req, DashboardStats stats) {
+        // Indicateurs opérationnels
         req.setAttribute("clientsCount", stats.getTotalClients());
         req.setAttribute("activeContractsCount", stats.getActiveContracts());
         req.setAttribute("pendingClaimsCount", stats.getPendingClaims());
         req.setAttribute("pendingPaymentsCount", stats.getPendingPayments());
+
+        // Statistiques clients et contrats (sans données financières globales)
+        req.setAttribute("newClientsCount", stats.getNewClientsThisMonth());
+        req.setAttribute("expiredContractsCount", stats.getExpiredContracts());
+        req.setAttribute("terminatedContractsCount", stats.getTerminatedContracts());
+        req.setAttribute("clientsByType", stats.getClientsByInsuranceType());
+        req.setAttribute("monthlyContracts", stats.getMonthlyContractsEvolution());
     }
 }
