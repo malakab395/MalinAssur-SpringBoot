@@ -1,4 +1,3 @@
-
 <%@ page pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ include file="../includes/header.jsp" %>
@@ -138,6 +137,92 @@
             </div>
 
         </section>
+
+        <h2 class="dashboard-title stat-section-title">Statistiques clients et contrats</h2>
+
+        <div class="dashboard-stats">
+
+            <div class="dashboard-stat">
+                <p>Nouveaux clients (mois en cours)</p>
+                <strong><c:out value="${newClientsCount}" default="—"/></strong>
+            </div>
+
+            <div class="dashboard-stat">
+                <p>Contrats expirés</p>
+                <strong><c:out value="${expiredContractsCount}" default="—"/></strong>
+            </div>
+
+            <div class="dashboard-stat">
+                <p>Contrats résiliés</p>
+                <strong><c:out value="${terminatedContractsCount}" default="—"/></strong>
+            </div>
+
+        </div>
+
+        <div class="dashboard-overview">
+
+            <section class="dashboard-panel">
+
+                <div class="dashboard-panel-header">
+                    <h2>Répartition des clients par type d'assurance</h2>
+                </div>
+
+                <c:choose>
+                    <c:when test="${empty clientsByType}">
+                        <div class="dashboard-empty">
+                            <p>Aucun client rattaché à un type d'assurance pour le moment.</p>
+                        </div>
+                    </c:when>
+                    <c:otherwise>
+                        <div class="stat-hchart">
+                            <c:forEach var="pt" items="${clientsByType}">
+                                <div class="stat-hbar-item">
+                                    <div class="stat-hbar-meta">
+                                        <span><c:out value="${pt.label}"/></span>
+                                        <strong><c:out value="${pt.count}"/> client(s)</strong>
+                                    </div>
+                                    <div class="stat-hbar-track">
+                                        <div class="stat-hbar-fill" style="width: ${pt.percent}%;"></div>
+                                    </div>
+                                </div>
+                            </c:forEach>
+                        </div>
+                    </c:otherwise>
+                </c:choose>
+
+            </section>
+
+            <section class="dashboard-panel">
+
+                <div class="dashboard-panel-header">
+                    <h2>Évolution des nouveaux contrats (6 derniers mois)</h2>
+                </div>
+
+                <c:choose>
+                    <c:when test="${empty monthlyContracts}">
+                        <div class="dashboard-empty">
+                            <p>Aucune donnée d'évolution disponible.</p>
+                        </div>
+                    </c:when>
+                    <c:otherwise>
+                        <div class="stat-vchart">
+                            <c:forEach var="pt" items="${monthlyContracts}">
+                                <div class="stat-vbar-col">
+                                    <span class="stat-vbar-value"><c:out value="${pt.count}"/></span>
+                                    <div class="stat-vbar-stage">
+                                        <div class="stat-vbar-fill ${pt.count == 0 ? 'stat-vbar-fill--zero' : ''}"
+                                             style="height: ${pt.percent}%;"></div>
+                                    </div>
+                                    <span class="stat-vbar-label"><c:out value="${pt.label}"/></span>
+                                </div>
+                            </c:forEach>
+                        </div>
+                    </c:otherwise>
+                </c:choose>
+
+            </section>
+
+        </div>
 
     </main>
 
