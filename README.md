@@ -209,7 +209,7 @@ http://localhost:8081/AssuranceApp/
 Sous PowerShell, définir la variable d'environnement :
 
 ```powershell
-$env:GEMINI_API_KEY = "VOTRE_CLE_API"
+$env:GEMINI_API_KEY = "...."
 ```
 
 Puis démarrer l'application depuis le même terminal.
