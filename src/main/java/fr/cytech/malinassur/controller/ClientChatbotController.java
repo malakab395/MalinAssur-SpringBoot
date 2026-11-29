@@ -110,7 +110,7 @@ public class ClientChatbotController {
                 resp.sendRedirect(req.getContextPath() + "/login");
                 return null;
             }
-            if (user.getRole() != UserRole.CLIENT || !user.isActive()) {
+            if ((user.getRole() != UserRole.CLIENT && user.getRole() != UserRole.AGENT) || !user.isActive()) {
                 resp.sendError(HttpServletResponse.SC_FORBIDDEN);
                 return null;
             }

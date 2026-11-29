@@ -25,9 +25,6 @@ public class CatalogService {
         this.coverageDao = coverageDao;
     }
 
-    public CatalogService() {
-        this(new InsuranceTypeDao(), new CoverageDao());
-    }
 
     private final InsuranceTypeDao typeDao;
     private final CoverageDao coverageDao;

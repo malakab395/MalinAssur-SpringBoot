@@ -1,163 +1,247 @@
-# 🛡️ MalinAssur — Plateforme de Gestion d'Assurances (Java EE)
+# MalinAssur — Plateforme de gestion d'assurances
 
-**MalinAssur** est une application web d'entreprise développée en **Java EE** (Servlets / JSP) et **Hibernate**, permettant de digitaliser la gestion d'une compagnie d'assurance. Elle propose trois espaces dédiés selon le profil utilisateur (**Client**, **Agent**, **Administrateur**) ainsi qu'un assistant conversationnel intelligent intégré.
+MalinAssur est une application web permettant de digitaliser la gestion
+d'une compagnie d'assurance.
 
----
+Initialement développée en Java EE (Servlets/JSP), cette version a été
+migrée vers Spring Boot tout en conservant les fonctionnalités métier,
+la base de données et les interfaces graphiques du projet initial.
 
-## 📋 Table des matières
+## 1. Fonctionnalités
 
-- [Fonctionnalités par rôle](#-fonctionnalités-par-rôle)
-  - [Espace Commun & Sécurité](#-espace-commun--sécurité)
-  - [Espace Client](#-espace-client)
-  - [Espace Agent](#-espace-agent)
-  - [Espace Administrateur](#-espace-administrateur)
-- [Architecture & Stack Technique](#-architecture--stack-technique)
-- [Base de données](#-base-de-données)
-- [Structure du projet](#-structure-du-projet)
-- [Installation et Démarrage](#-installation-et-démarrage)
+### Espace commun
+- Inscription et authentification.
+- Gestion des sessions et des autorisations selon le rôle.
+- Déconnexion.
+- Navigation adaptée au profil utilisateur.
 
----
+### Espace client
+- Tableau de bord personnalisé.
+- Consultation des contrats et des garanties.
+- Consultation et règlement des échéances.
+- Déclaration et suivi des sinistres.
+- Ajout et téléchargement de justificatifs.
+- Gestion du profil personnel.
+- Assistant conversationnel intelligent utilisant Gemini.
 
-## ✨ Fonctionnalités par rôle
+### Espace agent
+- Tableau de bord et statistiques.
+- Consultation et recherche des clients.
+- Création et gestion des contrats.
+- Gestion des garanties.
+- Traitement et suivi des sinistres.
+- Gestion des paiements.
+- Accès à un espace client personnel depuis le même compte.
+- Retour vers l'espace professionnel sans reconnexion.
 
-### 🔐 Espace Commun & Sécurité
-* **Authentification & Inscription** : Connexion sécurisée (`LoginServlet`), création de compte client (`RegisterServlet`) et déconnexion (`LogoutServlet`).
-* **Contrôle d'accès par rôle (RBAC)** : Filtrage automatique des requêtes HTTP via `AuthFilter` redirigeant les utilisateurs selon leur rôle (`CLIENT`, `AGENT`, `ADMIN`) et bloquant les accès non autorisés.
-* **Gestion documentaire** : Téléchargement sécurisé de pièces justificatives (`DocumentDownloadServlet`).
-* **Vitrine publique** : Page d'accueil présentant les offres et services de MalinAssur (`home.jsp`).
+### Espace administrateur
+- Tableau de bord analytique et indicateurs de performance.
+- Gestion des utilisateurs et des rôles.
+- Activation et désactivation des comptes.
+- Gestion des types d'assurance et des garanties.
+- Consultation globale des contrats et des sinistres.
+- Statistiques commerciales et financières.
 
-### 👤 Espace Client
-* **Tableau de bord personnalisé** (`ClientDashboardServlet`) : Vue d'ensemble des contrats actifs, sinistres en cours et paiements à venir.
-* **Consultation des contrats & garanties** (`ClientContractServlet`, `GuaranteeServlet`) : Visualisation de la liste des contrats souscrits, détails des polices et garanties associées.
-* **Déclaration et suivi des sinistres** (`ClientClaimServlet`) :
-  * Formulaire de déclaration d'un nouveau sinistre avec dépôt de pièces justificatives (`SupportingDocument`).
-  * Suivi de l'état d'avancement du dossier (`ClaimStatus`).
-* **Gestion des paiements** (`ClientPaymentServlet`) : Consultation de l'historique des cotisations et règlement des échéances.
-* **Assistant Virtuel (Chatbot IA)** (`ClientChatbotServlet`, `AssistantService`, `AssistantContextService`) : Agent conversationnel contextuel capable de répondre aux questions du client en s'appuyant sur ses propres contrats, garanties et sinistres.
-* **Gestion du profil** (`ClientProfileServlet`) : Consultation et mise à jour des informations personnelles.
+## 2. Technologies utilisées
 
-### 💼 Espace Agent
-* **Tableau de bord opérationnel** (`dashboard.jsp`) : Suivi de l'activité quotidienne et des dossiers clients.
-* **Gestion du portefeuille clients** (`AgentClientServlet`) : Consultation de la liste des assurés et de leurs informations.
-* **Gestion des contrats** (`AgentContractServlet`) : Création de nouveaux contrats (`contract-form.jsp`), consultation des polices et gestion des garanties applicables.
-* **Instruction des sinistres** (`AgentClaimServlet`) : Analyse des déclarations clients, vérification des pièces justificatives et mise à jour du statut des sinistres.
-* **Suivi des encaissements** (`AgentPaymentServlet`) : Visualisation et gestion des paiements liés aux contrats.
+| Technologie | Utilisation |
+|---|---|
+| Java 21 | Langage principal |
+| Spring Boot 3.4.12 | Framework applicatif |
+| Spring MVC | Gestion des requêtes HTTP |
+| Hibernate | Persistance des données |
+| PostgreSQL | Base de données |
+| JSP / JSTL | Vues dynamiques |
+| HTML / CSS / JavaScript | Interfaces graphiques |
+| Maven | Compilation et dépendances |
+| Tomcat embarqué | Serveur web |
+| BCrypt | Hachage des mots de passe |
+| Gemini API | Assistant conversationnel |
 
-### ⚙️ Espace Administrateur
-* **Tableau de bord analytique & Statistiques** (`DashboardStatsServlet`, `StatisticsService`, `StatisticsDao`) : Visualisation des indicateurs clés de performance (KPI), évolution des souscriptions, sinistralité et revenus.
-* **Gestion des utilisateurs** (`AdminUserServlet`, `UserAdminService`) : Création, modification, activation/désactivation et attribution des rôles (Clients, Agents, Administrateurs).
-* **Configuration du catalogue produits** (`InsuranceTypeServlet`, `CatalogService`) : Paramétrage des types d'assurance (Auto, Habitation, Santé, etc.) et des garanties associées (`InsuranceTypeCoverage`).
-* **Supervision globale** (`AdminContractServlet`, `AdminClaimServlet`) : Vue transverse et contrôle sur l'ensemble des contrats et des sinistres de la plateforme.
+## 3. Architecture
 
----
-
-## 🛠️ Architecture & Stack Technique
-
-Le projet suit une architecture **MVC (Modèle - Vue - Contrôleur)** structurée en couches :
-
-* **Langage** : Java (JDK 8+)
-* **Couche Web / Contrôleurs** : Java EE Servlets, JSP (JavaServer Pages), JSTL
-* **Persistance / ORM** : Hibernate (`hibernate.cfg.xml`, `HibernateUtil`) avec pattern **DAO** (`BaseDao` et DAOs spécialisés)
-* **Couche Métier** : Services dédiés (`*Service.java`) et gestion d'exceptions métier (`BusinessException`)
-* **Base de données** : SQL (MySQL / PostgreSQL — scripts d'initialisation inclus)
-* **Build & Dépendances** : Apache Maven (`pom.xml`)
-* **Frontend** : HTML5, CSS3 (`style.css`, `contracts.css`), JavaScript (`login.js`)
-
----
-
-## 🗄️ Base de données
-
-Le schéma relationnel s'articule autour des entités principales suivantes :
-* `app_user` : Utilisateurs et rôles (`CLIENT`, `AGENT`, `ADMIN`).
-* `insurance_type` & `coverage` : Catalogue des produits d'assurance et des garanties (`insurance_type_coverage`).
-* `contract` & `contract_coverage` : Contrats souscrits, statuts (`ContractStatus`) et garanties retenues.
-* `claim` & `supporting_document` : Sinistres déclarés, statuts (`ClaimStatus`) et justificatifs joints.
-* `payment` : Échéances, méthodes (`PaymentMethod`) et statuts de paiement (`PaymentStatus`).
-
-Des scripts SQL prêts à l'emploi sont fournis dans le répertoire `/sql` ainsi qu'un script complet à la racine (`init_malinassur_db.sql`).
-
----
-
-## 📁 Structure du projet
+Le projet repose sur une architecture MVC organisée en couches.
 
 ```text
-JavaEE/
-├── pom.xml                        # Configuration Maven et dépendances
-├── init_malinassur_db.sql         # Script complet d'initialisation de la BDD
-├── sql/                           # Scripts SQL découpés (schéma + données de test)
-│   ├── 01_app_user.sql
-│   ├── 02_contrats_produits.sql
-│   ├── 03_sinistres_paiements.sql
-│   └── 04_seed_data.sql
-└── src/main/
-    ├── java/fr/cytech/malinassur/
-    │   ├── controller/contracts/  # Servlets et helpers liés aux contrats/garanties
-    │   ├── dao/                   # Accès aux données (Hibernate)
-    │   ├── dto/                   # Objets de transfert (Statistiques, résumés)
-    │   ├── exception/             # Exceptions métier
-    │   ├── filter/                # Filtres de sécurité (AuthFilter)
-    │   ├── model/                 # Entités JPA/Hibernate et Enums
-    │   ├── service/               # Logique métier et moteur du Chatbot
-    │   ├── servlet/               # Servlets Auth, Client, Agent, Admin & Stats
-    │   └── util/                  # Utilitaires (HibernateUtil)
-    ├── resources/
-    │   └── hibernate.cfg.xml      # Configuration de connexion Hibernate
-    └── webapp/
-        ├── css/                   # Feuilles de style
-        ├── img/                   # Ressources graphiques (logo, arrière-plans)
-        ├── js/                    # Scripts JavaScript côté client
-        └── WEB-INF/views/         # Vues JSP organisées par rôle (admin, agent, client, common, includes)
+Navigateur
+    |
+    v
+AuthFilter
+    |
+    v
+Spring MVC Controllers
+    |
+    v
+Services
+    |
+    v
+DAO / Hibernate
+    |
+    v
+PostgreSQL
 ```
 
----
+Les contrôleurs transmettent les données aux vues JSP.
 
-## 🚀 Installation et Démarrage
+L'injection des dépendances est assurée par Spring à travers
+les constructeurs et les annotations @Controller, @Service
+et @Repository.
+
+## 4. Migration vers Spring Boot
+
+Les principales modifications réalisées sont :
+
+- Configuration de Spring Boot et de Maven.
+- Création de la classe principale MalinAssurApplication.
+- Intégration du serveur Tomcat embarqué.
+- Remplacement des servlets par des contrôleurs Spring MVC.
+- Injection des dépendances dans les contrôleurs et services.
+- Déclaration des services et DAO comme composants Spring.
+- Configuration centralisée dans application.properties.
+- Renforcement des contrôles d'accès selon les rôles.
+- Suppression des anciennes servlets et des constructeurs obsolètes.
+- Conservation des vues JSP et de la persistance Hibernate.
+
+## 5. Base de données
+
+La base PostgreSQL repose sur les principales tables suivantes :
+
+- app_user
+- insurance_type
+- coverage
+- insurance_type_coverage
+- contract
+- contract_coverage
+- claim
+- supporting_document
+- payment
+
+Les scripts SQL d'initialisation sont disponibles dans le dossier
+sql/ ainsi que dans le fichier init_malinassur_db.sql.
+
+## 6. Structure du projet
+
+```text
+MalinAssur-SpringBoot/
+|-- pom.xml
+|-- README.md
+|-- init_malinassur_db.sql
+|-- sql/
+|-- src/main/
+    |-- java/fr/cytech/malinassur/
+    |   |-- MalinAssurApplication.java
+    |   |-- controller/
+    |   |-- dao/
+    |   |-- dto/
+    |   |-- exception/
+    |   |-- filter/
+    |   |-- model/
+    |   |-- service/
+    |   |-- util/
+    |-- resources/
+    |   |-- application.properties
+    |   |-- hibernate.cfg.xml
+    |-- webapp/
+        |-- css/
+        |-- img/
+        |-- js/
+        |-- WEB-INF/views/
+            |-- admin/
+            |-- agent/
+            |-- client/
+            |-- common/
+            |-- includes/
+```
+
+## 7. Installation et démarrage
 
 ### Prérequis
-* **JDK 8** ou supérieur
-* **Apache Maven**
-* **Serveur d'applications Java EE** (Apache Tomcat 9+ recommandé)
-* **Serveur de base de données SQL** (MySQL / MariaDB)
 
-### Étapes d'installation
+- JDK 21
+- Apache Maven
+- PostgreSQL
+- Git
 
-1. **Cloner le dépôt** :
-   ```bash
-   git clone https://github.com/snm-s/javaee.git
-   cd javaee
-   ```
+Aucune installation externe de Tomcat n'est nécessaire.
 
-2. **Initialiser la base de données** :
-   Exécutez le script `init_malinassur_db.sql` (ou les fichiers du dossier `sql/` dans l'ordre `01` à `04`) sur votre serveur SQL pour créer les tables et charger les jeux de données de démonstration.
+### Cloner le dépôt
 
-3. **Configurer la connexion Hibernate** :
-   Modifiez le fichier `src/main/resources/hibernate.cfg.xml` avec vos identifiants de base de données (URL JDBC, utilisateur, mot de passe).
+```bash
+git clone https://github.com/malakab395/MalinAssur-SpringBoot.git
+cd MalinAssur-SpringBoot
+```
 
-4. **Compiler le projet avec Maven** :
-   ```bash
-   mvn clean package
-   ```
-   Un fichier `.war` sera généré dans le dossier `target/`.
+Le dépôt étant privé, un accès GitHub autorisé est nécessaire.
 
-5. **Déployer sur le serveur** :
-   Copiez le fichier `.war` dans le répertoire `webapps/` de votre serveur Tomcat et démarrez-le. L'application sera accessible à l'adresse :
-   `http://localhost:8080/malinassur` (selon le nom du contexte configuré).
+### Initialiser la base de données
 
-6. **Configuration de l'assistant IA**:
+Créer une base PostgreSQL nommée malinassur_db.
 
-L'assistant IA de MalinAssur utilise l'API Gemini pour répondre aux questions des clients concernant leurs contrats, leurs garanties et leurs sinistres.
+Exécuter le script init_malinassur_db.sql ou les scripts du
+dossier sql/ dans leur ordre numérique.
 
-Pour utiliser l'assistant, il faut configurer la clé API communiquée en privé.
+Configurer les identifiants PostgreSQL dans :
 
-### Configuration sous Windows
+```text
+src/main/resources/hibernate.cfg.xml
+```
 
-1. Rechercher « Modifier les variables d'environnement pour votre compte » dans le menu Démarrer.
-2. Dans les variables utilisateur, cliquer sur « Nouvelle ».
-3. Renseigner les champs suivants :
-   - Nom de la variable : `GEMINI_API_KEY`
-   - Valeur de la variable : la clé API communiquée.
-4. Valider puis redémarrer Eclipse et Tomcat.
+Hibernate vérifie la conformité du schéma existant au démarrage.
 
-L'assistant est ensuite accessible depuis l'espace client de MalinAssur.
+### Compiler le projet
 
-La clé API ne doit pas être ajoutée au code source ni publiée sur GitHub.
+```bash
+mvn clean package
+```
+
+### Démarrer l'application
+
+```bash
+mvn spring-boot:run
+```
+
+L'application est accessible à l'adresse :
+
+http://localhost:8081/AssuranceApp/
+
+### Configuration de l'assistant IA
+
+Sous PowerShell, définir la variable d'environnement :
+
+```powershell
+$env:GEMINI_API_KEY = "VOTRE_CLE_API"
+```
+
+Puis démarrer l'application depuis le même terminal.
+
+La clé API ne doit jamais être publiée sur GitHub.
+
+## 8. Sécurité
+
+- Authentification basée sur les sessions.
+- Hachage des mots de passe avec BCrypt.
+- Contrôle des accès selon les rôles CLIENT, AGENT et ADMIN.
+- Vérification de l'appartenance des contrats et sinistres
+  pour les opérations de l'espace client.
+- Contrôle des autorisations de téléchargement des justificatifs.
+- Validation des données côté serveur.
+
+## 9. Vérification du projet
+
+```bash
+mvn clean test
+```
+
+Cette commande permet de vérifier la compilation du projet.
+En l'absence de tests automatisés, les fonctionnalités doivent
+également être vérifiées manuellement depuis le navigateur.
+
+## 10. Projet académique
+
+Projet réalisé dans le cadre de la formation d'ingénieur
+en informatique à CY Tech, année universitaire 2026-2027.
+
+Cette version Spring Boot repose sur le travail collectif
+réalisé dans le projet Java EE initial.
+
+Dépôt initial : https://github.com/snm-s/JavaEE

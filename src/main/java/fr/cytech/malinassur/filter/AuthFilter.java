@@ -37,10 +37,10 @@ public class AuthFilter implements Filter {
         UserRole role = user.getRole();
 
         boolean forbidden =
-                (path.startsWith("/client/") && role != UserRole.CLIENT)
+                (path.startsWith("/client/") && (role != UserRole.CLIENT && role != UserRole.AGENT))
                 || (path.startsWith("/agent/") && role != UserRole.AGENT)
                 || (path.startsWith("/admin/") && role != UserRole.ADMIN)
-                || (path.equals("/client") && role != UserRole.CLIENT)
+                || (path.equals("/client") && (role != UserRole.CLIENT && role != UserRole.AGENT))
                 || (path.equals("/agent") && role != UserRole.AGENT)
                 || (path.equals("/admin") && role != UserRole.ADMIN);
 

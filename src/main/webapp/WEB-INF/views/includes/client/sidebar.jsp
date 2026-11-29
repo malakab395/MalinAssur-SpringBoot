@@ -83,6 +83,20 @@
             Mon profil
         </a>
 
+        <% if (session.getAttribute("user") instanceof fr.cytech.malinassur.model.AppUser
+                && ((fr.cytech.malinassur.model.AppUser) session.getAttribute("user")).getRole() == fr.cytech.malinassur.model.UserRole.AGENT) { %>
+
+        <a href="${pageContext.request.contextPath}/agent/claims"
+           class="sidebar-link" style="margin-top:12px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7h18M17 3l4 4-4 4"/>
+                <path d="M21 17H3M7 13l-4 4 4 4"/>
+            </svg>
+            Retour à l'espace agent
+        </a>
+
+        <% } %>
+
     </nav>
 
     <div class="sidebar-bottom">

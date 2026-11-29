@@ -17,9 +17,6 @@ public class ClientProfileService {
         this.userDao = userDao;
     }
 
-    public ClientProfileService() {
-        this(new AppUserDao());
-    }
 
     private final AppUserDao userDao;
 

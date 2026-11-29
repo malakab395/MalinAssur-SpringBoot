@@ -26,9 +26,6 @@ public class PaymentService {
         this.contractDao = contractDao;
     }
 
-    public PaymentService() {
-        this(new PaymentDao(), new ContractDao());
-    }
 
     private final PaymentDao paymentDao;
     private final ContractDao contractDao;

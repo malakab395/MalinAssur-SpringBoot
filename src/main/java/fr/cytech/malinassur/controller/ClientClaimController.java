@@ -172,7 +172,7 @@ public class ClientClaimController {
             return null;
         }
 
-        if (user.getRole() != UserRole.CLIENT || !user.isActive()) {
+        if ((user.getRole() != UserRole.CLIENT && user.getRole() != UserRole.AGENT) || !user.isActive()) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
 

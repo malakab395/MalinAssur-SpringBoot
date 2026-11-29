@@ -47,7 +47,9 @@ final class ContractPages {
         req.setAttribute("contracts", contracts.search(q, clientId, typeId, status));
         req.setAttribute("types", catalog.allTypes());
         req.setAttribute("statuses", ContractStatus.values());
-        req.setAttribute("clients", users.mapByRole("CLIENT"));
+        Map<Long, fr.cytech.malinassur.dto.UserSummary> insured = users.mapByRole("CLIENT");
+        insured.putAll(users.mapByRole("AGENT"));
+        req.setAttribute("clients", insured);
         // pour garder les filtres remplis après la recherche
         req.setAttribute("fQ", q);
         req.setAttribute("fTypeId", typeId);
@@ -64,7 +66,9 @@ final class ContractPages {
         }
         req.setAttribute("types", types);
         req.setAttribute("offers", offers);
-        req.setAttribute("clients", users.findByRole("CLIENT"));
+        List<fr.cytech.malinassur.dto.UserSummary> insured = new java.util.ArrayList<>(users.findByRole("CLIENT"));
+        insured.addAll(users.findByRole("AGENT"));
+        req.setAttribute("clients", insured);
     }
 
     /** Ids des garanties déjà choisies (pour pré-cocher les cases en modification). */

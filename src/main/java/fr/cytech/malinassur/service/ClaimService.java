@@ -37,9 +37,6 @@ public class ClaimService {
         this.documentDao = documentDao;
     }
 
-    public ClaimService() {
-        this(new ClaimDao(), new ContractDao(), new SupportingDocumentDao());
-    }
 
     private static final long MAX_FILE_SIZE = 10L * 1024 * 1024; // 10 Mo
     private static final Set<String> ALLOWED_MIME_TYPES = Set.of(

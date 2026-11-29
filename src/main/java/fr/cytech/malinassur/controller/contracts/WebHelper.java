@@ -136,7 +136,7 @@ final class WebHelper {
                 || !user.isActive()
                 || user.getId() == null
                 || user.getRole() == null
-                || !user.getRole().name().equals(role)) {
+                || (!user.getRole().name().equals(role) && !("CLIENT".equals(role) && "AGENT".equals(user.getRole().name())))) {
 
             throw new BusinessException("Acces non autorise.");
         }

@@ -38,9 +38,6 @@ public class ContractService {
         this.typeDao = typeDao;
     }
 
-    public ContractService() {
-        this(new ContractDao(), new InsuranceTypeDao());
-    }
 
     private static final Map<ContractStatus, Set<ContractStatus>> TRANSITIONS = Map.of(
             ContractStatus.EN_ATTENTE, Set.of(ContractStatus.ACTIF, ContractStatus.RESILIE),

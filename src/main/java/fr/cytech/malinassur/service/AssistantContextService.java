@@ -28,9 +28,6 @@ public class AssistantContextService {
         this.catalogService = catalogService;
     }
 
-    public AssistantContextService() {
-        this(new ContractService(), new ClaimService(), new CatalogService());
-    }
 
     private static final int MAX_CONTRACTS_IN_CONTEXT = 10;
     private static final int MAX_CLAIMS_IN_CONTEXT = 5;

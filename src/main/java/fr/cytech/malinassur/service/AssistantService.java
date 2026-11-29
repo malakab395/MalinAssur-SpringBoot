@@ -75,9 +75,6 @@ public class AssistantService {
     private final HttpClient httpClient;
     private final AssistantContextService contextService;
 
-    public AssistantService() {
-        this(new AssistantContextService());
-    }
 
     @org.springframework.beans.factory.annotation.Autowired
     public AssistantService(AssistantContextService contextService) {

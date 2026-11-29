@@ -23,9 +23,6 @@ public class AuthService {
         this.userDao = userDao;
     }
 
-    public AuthService() {
-        this(new AppUserDao());
-    }
 
     private final AppUserDao userDao;
 

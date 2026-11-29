@@ -199,7 +199,7 @@ public class PaymentController {
             return null;
         }
 
-        if (user.getRole() != role || !user.isActive()) {
+        if ((user.getRole() != role && !(role == UserRole.CLIENT && user.getRole() == UserRole.AGENT)) || !user.isActive() || user.getId() == null) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
 

@@ -30,9 +30,6 @@ public class StatisticsService {
         this.statisticsDao = statisticsDao;
     }
 
-    public StatisticsService() {
-        this(new StatisticsDao());
-    }
 
     private static final int EVOLUTION_MONTHS = 6;
     private static final DateTimeFormatter MONTH_LABEL_FMT =

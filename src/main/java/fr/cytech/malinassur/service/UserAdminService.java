@@ -16,9 +16,6 @@ public class UserAdminService {
         this.userDao = userDao;
     }
 
-    public UserAdminService() {
-        this(new AppUserDao());
-    }
 
     private final AppUserDao userDao;
 
